@@ -1,0 +1,17 @@
+name: Rename website to index.html
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          git mv nueva-web-the-george-school.html index.html
+          git config user.name "thegeorgeschool"
+          git config user.email "thegeorgeschoolzaragoza@gmail.com"
+          git commit -m "Rename website file to index.html"
+          git push
